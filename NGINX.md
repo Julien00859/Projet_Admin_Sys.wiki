@@ -1,0 +1,1 @@
+This page will contain the configuration file of the NginX server. 
