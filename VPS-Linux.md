@@ -3,7 +3,7 @@
 1. Create a account on each VPS for each person in the group
 2. As root run the command `# useradd -m -s /bin/bash <username>` where `-m` will create a home directory at `/home/<username>`, `-s /bin/bash` will attach shell to the interface and `<username>` is the name of the user (dont type <>)
 2. As root run the command `# passwd <username>` to protect the user with a password (the user can't connect throught ssh otherwise), the password should be `pommepoire` and later modified by the user himself
-3. Ass root add each user in the sudo group: `# usermod -aG sudo <username>` where `-aG` stands for add group
+3. As root add each user in the sudo group: `# usermod -aG sudo <username>` where `-aG` stands for add group
 
 ## RSA Key generation
 
