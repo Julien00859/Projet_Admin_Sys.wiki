@@ -2,7 +2,7 @@ This page will contain the configuration file of the NginX server.
 
 ### www.wt20.ephec-ti.be
 
-Static, minimal configuration.
+Static website, minimal configuration.
 
 ### b2b.wt20.ephec-ti.be
 
