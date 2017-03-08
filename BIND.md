@@ -4,4 +4,4 @@ This page will contain the configuration of the dns service (bind).
 
 ### Source :
 
-https://wiki.archlinux.org/index.php/BIND
+https://openclassrooms.com/courses/apprenez-le-fonctionnement-des-reseaux-tcp-ip/le-service-dns
