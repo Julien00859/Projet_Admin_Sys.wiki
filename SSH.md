@@ -7,8 +7,8 @@ Changements apportés au fichier `/etc/ssh/sshd_config`
 
 Ne pas oublier de recharger la configuration au moyen de `systemctl reload sshd`
 
-Script de changement rapide:
+Pour les flemmards, un script kifétou
 
-    sed "s/PermitRootLogin: yes/PermitRootLogin: no/" /etc/ssh/sshd_config > /etc/ssh/sshd_config
-    sed "s/PasswordAuthentification: yes/PasswordAuthentification: no/" /etc/ssh/sshd_config > /etc/ssh/sshd_config
-    systemctl reload sshd
+    sudo sed "s/PermitRootLogin: yes/PermitRootLogin: no/" /etc/ssh/sshd_config > /etc/ssh/sshd_config
+    sudo sed "s/PasswordAuthentification: yes/PasswordAuthentification: no/" /etc/ssh/sshd_config > /etc/ssh/sshd_config
+    sudo systemctl reload sshd
