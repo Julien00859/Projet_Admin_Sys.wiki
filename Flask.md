@@ -1,7 +1,12 @@
-Flask est un micro-framework web pour python qui permet d'écrire des serveur web dynamique en quelques lignes de code.
+Flask est un micro-framework web pour python qui permet d'écrire des serveurs web dynamique en quelques lignes de code. Nous l'utilisons pour le site `b2b` qui a besoin d'une connexion à la base de donnée, cette connexion s'effectuant au travers de la bibliothèque psycopg2.
+
+## Dépendances
+
+* [Flask](https://pypi.python.org/pypi/Flask/0.12) micro-framework web
+* [psycopg2](https://pypi.python.org/pypi/psycopg2) database-driver pour postgres
 
 ## Problèmes rencontrés
 
 1) La connexion à la base de donnée ne s'effectuais pas [#5](../issues/5)
 
-2) La connexion depuis NGinx ne s'effectuais pas [#4](../issues/4)
+2) NGinx ne parvenait pas à reverse-proxy les requêtes vers Flask [#4](../issues/4)
