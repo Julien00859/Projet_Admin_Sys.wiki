@@ -1,5 +1,13 @@
 ### Configuration :
-Les différents fichier qui ont été configurés se trouvent [ici](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/dns).
+Les différents fichier qui ont été configurés se trouvent [ici](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/dns), sur le repository github dans l'onglet "dns".
+Nous avons décidé d'utiliser une image légère de Bind9 tournant sur Alpine.
+
+Les fichiers qu'il a fallu modifié/configurés entièrement : 
+* `bind/named.conf.local` : gestion des zones, et donc du domaine wt20.ephec-ti.be avec le lien vers le fichier de zone proprement dit db.wt20.ephec-ti.be.
+* `bind/named.conf.options` : contient toutes les options nécessaires à la configuration du serveur dns et notamment l'autorisation de la récursion ou non et donc si le serveur est un SOA ou un résolveur dns.
+* `bind/db.wt20.ephec-ti.be` : fichier de zone comportant tous les Resource Record de la zone.
+* `docker-compose.yml` : fichier contenant la configuration permettant de lancer le service dns sur le serveur, mappant notamment les chemins locaux des fichiers aux chemins interne de l'image Bind9. On y trouve aussi le mappage des ports HOST:DOCKER précisant quels ports sont liés entre le serveur et le docker.
+* `resolv.conf` : contenant une seule ligne, il définit le serveur comme nameserver pour le domaine.
 
 ### Problèmes rencontrés : 
 * Analyser la demande et imaginer les ressources nécessaires à mettre en place.
