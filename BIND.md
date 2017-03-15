@@ -1,16 +1,16 @@
 ### Configuration 
 
 ### Problèmes rencontrés : 
-* 1) Analyser la demande et imaginer les ressources nécessaires à mettre en place.
-* 2) Revenir sur Bind et ses fichiers de configurations, les TP du premier quadri sur le sujet n'avait pas été les plus faciles et il a fallu s'y replonger et revoir la théorie.
-* 3) Au niveau du docker-compose, lié les fichiers en local avec leurs chemins sur le docker respectifs. 
-* 4) Au niveau du fichier de zone, il y a eu un long blocage dû à l'oubli d'un point à la fin du chemin lié à `$ORIGIN`
-* 5) Le plus long blocage rencontré, au moment du `docker-compose up`, le service ne voulait pas démarré car il n'arrivait pas à trouver le fichier de zone. Il a fallu longtemps avant de trouver le bon PATH dans le fichier `named.conf.local`
+* Analyser la demande et imaginer les ressources nécessaires à mettre en place.
+* Revenir sur Bind et ses fichiers de configurations, les TP du premier quadri sur le sujet n'avait pas été les plus faciles et il a fallu s'y replonger et revoir la théorie.
+* Au niveau du docker-compose, lié les fichiers en local avec leurs chemins sur le docker respectifs. 
+* Au niveau du fichier de zone, il y a eu un long blocage dû à l'oubli d'un point à la fin du chemin lié à `$ORIGIN`
+* Le plus long blocage rencontré, au moment du `docker-compose up`, le service ne voulait pas démarré car il n'arrivait pas à trouver le fichier de zone. Il a fallu longtemps avant de trouver le bon PATH dans le fichier `named.conf.local`
 ### Reste à implémenter : 
-* 1) Séparer le SOA et le résolveur, au minimum logiquement, idéalement physiquement.
-* 2) gérer les accès aux différents sites, pour l'instant, tout le monde a accès à tout, qu'on soit dans l'entreprise ou en dehors. Avantage, l'extérieur sait accéder au site de l'entreprise, l'entreprise sait accéder à internet. Désavantage, sécurité, tout le monde sait accéder partout, notamment l'extérieur sait accéder à l'intranet censé être réservé aux employés de l'entreprise.
-* 3) implémenter un serveur dns secondaire de secours, séparés physiquement du premier en cas de crash.
-* 4) implémenté la résolution inverse (facultatif)
+* Séparer le SOA et le résolveur, au minimum logiquement, idéalement physiquement.
+* gérer les accès aux différents sites, pour l'instant, tout le monde a accès à tout, qu'on soit dans l'entreprise ou en dehors. Avantage, l'extérieur sait accéder au site de l'entreprise, l'entreprise sait accéder à internet. Désavantage, sécurité, tout le monde sait accéder partout, notamment l'extérieur sait accéder à l'intranet censé être réservé aux employés de l'entreprise.
+* implémenter un serveur dns secondaire de secours, séparés physiquement du premier en cas de crash.
+* implémenté la résolution inverse (facultatif)
 
 
 ### Source :
