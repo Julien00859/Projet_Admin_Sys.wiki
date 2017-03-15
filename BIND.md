@@ -1,4 +1,5 @@
-### Configuration 
+### Configuration :
+Les différents fichier qui ont été configurés se trouvent [ici](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/dns).
 
 ### Problèmes rencontrés : 
 * Analyser la demande et imaginer les ressources nécessaires à mettre en place.
