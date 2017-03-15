@@ -17,6 +17,10 @@ Ne pas oublier de recharger la configuration au moyen de `systemctl reload sshd`
 
 2) Oublie de la passphrase
 
+3) Oublie du nom d'utilisateur
+
+4) Faut pas abuser, ya pas de n°4, on est déjà assez pas doué comme ça
+
 ## Clef
 
 Les clef sont à ajouter dans le répertoire `/home/<user>/.ssh/authorized_keys` où `<user>` est le nom de l'utilisateur
