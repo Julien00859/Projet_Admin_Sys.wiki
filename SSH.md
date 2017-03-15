@@ -13,7 +13,7 @@ Ne pas oublier de recharger la configuration au moyen de `systemctl reload sshd`
 
 ## Problèmes rencontrés
 
-1) Pertes des clef d'accès
+1) Perte des clef d'accès
 
 2) Oublie de la passphrase
 
