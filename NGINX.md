@@ -1,15 +1,9 @@
-This page will contain the configuration file of the NginX server. 
+NGinx est à la fois un reverse-proxy, un serveur de cache et un serveur web. Nous l'utilisons comme point d'entré de toute l'architecture web.
 
-### www.wt20.ephec-ti.be
+## Problèmes rencontrés
 
-Static website, minimal configuration.
+1) L'image officiel de nginx ne prévoit pas l'utilisation des dossiers `/etc/nginx/sites-available` et `/etc/nginx/sites-available`, toute la configuration se fait au travers du fichier `/etc/nginx/nginx.conf`
 
-### b2b.wt20.ephec-ti.be
+2) La directive `index` (bloc `server`) n'est pas encore prise en compte [#3](../issues/3)
 
-Redirect to a php server.
-
-### intranet.wt20.ephec-ti.be 
-
-VPN ? 
-
-### Encountered problems :
+3) La directive `proxy_pass` (bloc `server`) retournais une erreur `502 - Bad Gateway` alors que le serveur web en aval tournait [#4](../issues/4)
