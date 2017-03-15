@@ -1,3 +1,5 @@
+SSH est un protocol de communication sécurisé, nous l'utilisons pour nous connecter aux terminaux des VPS.
+
 Nous avons choisi de désactiver la connexion directement sur le compte `root` ainsi que de désactiver la connexion par mot de passe. Les utilisateurs sont donc obligés de se connecter sur leur propre compte au moyen d'une clef privée.
 
 ## Configuration
