@@ -19,7 +19,7 @@ Ne pas oublier de recharger la configuration au moyen de `systemctl reload sshd`
 
 3) Oublie du nom d'utilisateur
 
-4) Faut pas abuser, ya pas de n°4, on est déjà assez pas doué comme ça
+4) Faut pas abuser, ya pas de n°4, on est déjà assez pas doué comme ça xD
 
 ## Clef
 
