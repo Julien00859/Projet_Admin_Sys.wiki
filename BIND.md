@@ -18,10 +18,17 @@
 https://openclassrooms.com/courses/apprenez-le-fonctionnement-des-reseaux-tcp-ip/le-service-dns
 
 https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-private-network-dns-server-on-ubuntu-14-04
+
 https://www.centos.org/docs/5/html/Deployment_Guide-en-US/s1-bind-zone.html
+
 https://hub.docker.com/r/resystit/bind9/
+
 https://www.linux.com/learn/docker-volumes-and-networks-compose
+
 https://www.linux.com/learn/introduction-docker-compose-tool-multi-container-applications
+
 http://wiki.goldzoneweb.info/configuration_et_optimisations_de_bind
+
 https://kb.isc.org/article/AA-00503/0/Whats-the-difference-between-allow-query-cache-and-allow-recursion.html
+
 http://h41361.www4.hpe.com/docs/base_doc/DOCUMENTATION/V50_HTML/SUPPDOCS/BIND_GDE/OPTIONS.HTM#Directory
