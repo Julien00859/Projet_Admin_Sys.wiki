@@ -11,6 +11,12 @@ Changements apportés au fichier `/etc/ssh/sshd_config`
 
 Ne pas oublier de recharger la configuration au moyen de `systemctl reload sshd`
 
+## Problèmes rencontrés
+
+1) Pertes des clef d'accès
+
+2) Oublie de la passphrase
+
 ## Clef
 
 Les clef sont à ajouter dans le répertoire `/home/<user>/.ssh/authorized_keys` où `<user>` est le nom de l'utilisateur
