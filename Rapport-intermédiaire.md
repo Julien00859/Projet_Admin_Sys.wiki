@@ -15,7 +15,10 @@ Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les
 ### Solutions techniques
 <dl>
   <dt>Serveur web</dt>
-  <dd>Les solutions sont multiples seulement les deux principaux serveurs web utilisés aujourd'hui sont Nginx et Apache; 
+  <dd>Les solutions sont multiples seulement les deux principaux serveurs web utilisés aujourd'hui sont Nginx et Apache. 
 
 Nous avons décidé d'utiliser Nginx car ...</dd>
+
+  <dt>Serveurs DNS</dt>
+  <dd>De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software)</dd>
 </dl>
