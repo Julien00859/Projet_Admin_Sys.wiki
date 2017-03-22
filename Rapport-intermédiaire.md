@@ -9,14 +9,36 @@
 
 - Un accès internet pour tous les employés en plus de leur accès à l'intranet.
 
-Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les requêtes HTTP qu'il reçoit et d'afficher les pages web demandées correspondant aux trois adresses de l'entreprise. L'entreprise a également besoin d'un serveur DNS cache (un résolveur DNS) afin de pouvoir accéder à internet et un serveur DNS SOA, qui permettra au monde entier d'accéder aux deux sites publics de l'entreprise.
+Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les requêtes HTTP qu'il reçoit et d'afficher les pages web demandées correspondant aux trois adresses de l'entreprise. L'entreprise a également besoin d'un serveur DNS cache (un résolveur DNS) afin de pouvoir accéder à internet et un serveur DNS SOA, qui permettra au monde entier d'accéder aux deux sites publics de l'entreprise. En fonction de la solution choisie, on implémentera un serveur dns supplémentaires pour l'intranet, des access-lists spécifiques sur le nameserver.
 
 
 ### Solutions techniques
-###### Serveur web
+#### Serveur web
 Les solutions sont multiples seulement les deux principaux serveurs web utilisés aujourd'hui sont Nginx et Apache. 
 
 Nous avons décidé d'utiliser Nginx car ...
 
-###### Serveur dns
-De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software)
+#### Serveur dns
+De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software). 
+Pour ne pas nous rajouter une difficultés en plus, nous travaillons avec Bind, nous avions pu le découvrir au premier Quadrimestre et c'est également un des logiciels serveurs les plus utilisés dans le monde. Gratuit et fonctionnant sur Linux, il offre en plus depuis la version Bind9 la gestion complète de DNSSEC et donc de la sécurité. 
+
+Comme nous utilisons docker, nous avons utilisés une image de [Bind9](https://hub.docker.com/r/resystit/bind9/) trouvée sur docker hub qui a l'avantage d'être légère et entièrement fonctionnelle.
+
+Pour la résolution DNS (accès à internet et accès de l'extérieur aux sites de l'entreprise), nous avons séparés physiquement le SOA du résolveur de manière à d'avoir moins de pertes de fonctionnalités en cas de crash d'un des deux serveurs. Idéalement il nous faudrait plus de redondances en déplaçant ces services sur un serveur de backup en plus de ceux déjà existant afin d'être vraiment résilient en cas de crash.
+
+Pour l'intranet, nous avons décidé de dédié un serveur "hybride" à ce sujet. Concrètement il s'agit d'un serveur SOA configuré chez les hôtes comme second résolveur dns. Le glue record du SOA n'est pas transmis aux SOA du domaine supérieur de sorte qu'il soit invisible aux yeux du monde. Un tentative interne d'accès à l'intranet passera alors par le résolveur "hybride"( le premier n'apportant pas de réponses ) qui renverra directement le RR du serveur web gérant l'intranet.
+
+### Procédures de validations 
+#### À partir d'un browser sur un pc externe à l'entreprise
+* l'adresse <https://www.wt20.ephec-ti.be/index.html> renvoie la page html statique correspondante.
+* l'adresse <https://b2b.wt20.ephec-ti.be/db> renvoie le résultat d'une adresse simple adressée à la database sous la forme d'un tableau associatif.
+* l'adresse <https://b2b.wt20.ephec-ti.be/now> renvoie l'heure exacte et donc prouve que la page web répond toujours dynamiquement.
+* l'adresse <https://intranet.wt20.ephec-ti.be> renvoie une erreur 403, l'accès est bien interdit de l'extérieur.
+Cette dernière validation sera sans doute modifiée par la suite, pour l'instant l'erreur 403 est utilisée en terme de déboguage.En effet, l'erreur 403 prouve qu'il y a bien quelque chose derrière cette adresse, par la suite, l'erreur sera de type 404 Not found, ainsi, celui qui essayera d'y accéder n'aura aucune preuve que ce chemin existe ou pas.
+
+* l'accès à toutes ces pages prouvent également que le SOA joue bien son rôle et est connu par le nameserver du domaine supérieur.
+
+#### À partir d'un browser sur un pc interne à l'entreprise
+* Les trois premières validations sont a appliquées telles quelle. Cependant si elles réussissent cela prouve que le serveur web joue bine son rôle mais également que le résolveur dns de l'entreprise fonctionne. 
+
+* l'adresse <https://intranet.wt20.ephec-ti.be> renvoie à l'intranet et prouve que l'intranet est bien accessible de l'intérieur. De plus, il prouve également que le serveur dns responsable de l'intranet ( dans notre solution un serveur "hybride")
