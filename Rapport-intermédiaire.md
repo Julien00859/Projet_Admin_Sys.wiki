@@ -28,6 +28,7 @@ Pour la résolution DNS (accès à internet et accès de l'extérieur aux sites 
 
 Pour l'intranet, nous avons décidé de dédié un serveur "hybride" à ce sujet. Concrètement il s'agit d'un serveur SOA configuré chez les hôtes comme second résolveur dns. Le glue record du SOA n'est pas transmis aux SOA du domaine supérieur de sorte qu'il soit invisible aux yeux du monde. Un tentative interne d'accès à l'intranet passera alors par le résolveur "hybride"( le premier n'apportant pas de réponses ) qui renverra directement le RR du serveur web gérant l'intranet.
 
+
 ### Procédures de validations 
 #### À partir d'un browser sur un pc externe à l'entreprise
 * l'adresse <https://www.wt20.ephec-ti.be/index.html> renvoie la page html statique correspondante.
@@ -41,4 +42,17 @@ Cette dernière validation sera sans doute modifiée par la suite, pour l'instan
 #### À partir d'un browser sur un pc interne à l'entreprise
 * Les trois premières validations sont a appliquées telles quelle. Cependant si elles réussissent cela prouve que le serveur web joue bine son rôle mais également que le résolveur dns de l'entreprise fonctionne. 
 
-* l'adresse <https://intranet.wt20.ephec-ti.be> renvoie à l'intranet et prouve que l'intranet est bien accessible de l'intérieur. De plus, il prouve également que le serveur dns responsable de l'intranet ( dans notre solution un serveur "hybride")
+* l'adresse <https://intranet.wt20.ephec-ti.be> renvoie à l'intranet et prouve que l'intranet est bien accessible de l'intérieur. De plus, il prouve également que le serveur dns responsable de l'intranet (le serveur "hybride") fonctionne. 
+
+#### Remarques 
+Dans notre projet, les seuls pc's de l'entreprise sont les serveurs ovh, donc les validations présentées dans le deuxième point doivent être réalisée en utilisant `dig`. 
+
+### Solution déployée
+
+#### Web
+#### DNS
+Le SOA principal se trouve sur le vps de martin, il contient les RR et les CNAME nécessaires à l'accession des sites statiques et dynamique de l'entreprise. 
+
+Le résolveur dns principal de l'entreprise se trouve sur le vps de julien. Accessible qu'en interne, il permet aux employés d'accéder à internet. 
+
+Le résolveur "hybride" se trouve sur le vps de Pierre. Il contient les RR et CNAME nécessaires à l'action 
