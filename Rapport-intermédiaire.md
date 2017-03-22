@@ -15,5 +15,7 @@ Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les
 ### Solutions techniques
 <dl>
   <dt>Serveur web</dt>
-  <dd>Nous avons utilisé Nginx, apache, bla bla bla</dd>
+  <dd>Les solutions sont multiples seulement les deux principaux serveurs web utilisés aujourd'hui sont Nginx et Apache; 
+
+Nous avons décidé d'utiliser Nginx car ...</dd>
 </dl>
