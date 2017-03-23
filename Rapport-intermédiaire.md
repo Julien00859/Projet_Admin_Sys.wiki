@@ -55,4 +55,6 @@ Le SOA principal se trouve sur le vps de martin, il contient les RR et les CNAME
 
 Le résolveur dns principal de l'entreprise se trouve sur le vps de julien. Accessible qu'en interne, il permet aux employés d'accéder à internet. 
 
-Le résolveur "hybride" se trouve sur le vps de Pierre. Il contient les RR et CNAME nécessaires à l'action 
+Le résolveur "hybride" se trouve sur le vps de Pierre. Il contient les RR et CNAME nécessaires à l'accès à l'intranet. 
+
+Tous les fichiers de configuration concernant le dns peuvent se trouver dans le [repository github](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/dns) du projet. 
