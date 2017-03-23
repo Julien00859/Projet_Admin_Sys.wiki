@@ -1,5 +1,8 @@
 ## __<p align="center">Projet Administration système et réseaux II<br> Rapport intermédiaire groupe 20</p>__
 
+### Repository
+<https://github.com/Julien00859/Projet_Admin_Sys>
+
 ### Cahier des charges 
 - Un site web statique pour pouvoir présenter leur entreprise et leurs produits aux clients potentiels dont l'adresse est [www.woodytoys.be](https://www.wt20.ephec-ti.be/index.html).
 
@@ -22,7 +25,7 @@ Nous avons décidé d'utiliser Nginx car ...
 De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software). 
 Pour ne pas nous rajouter une difficultés en plus, nous travaillons avec Bind, nous avions pu le découvrir au premier Quadrimestre et c'est également un des logiciels serveurs les plus utilisés dans le monde. Gratuit et fonctionnant sur Linux, il offre en plus depuis la version Bind9 la gestion complète de DNSSEC et donc de la sécurité. 
 
-Comme nous utilisons docker, nous avons utilisés une image de [Bind9](https://hub.docker.com/r/resystit/bind9/) trouvée sur docker hub qui a l'avantage d'être légère et entièrement fonctionnelle.
+Comme nous utilisons docker, nous avons utilisés une [image de Bind9](https://hub.docker.com/r/resystit/bind9/) trouvée sur docker hub qui a l'avantage d'être légère et entièrement fonctionnelle.
 
 Pour la résolution DNS (accès à internet et accès de l'extérieur aux sites de l'entreprise), nous avons séparés physiquement le SOA du résolveur de manière à d'avoir moins de pertes de fonctionnalités en cas de crash d'un des deux serveurs. Idéalement il nous faudrait plus de redondances en déplaçant ces services sur un serveur de backup en plus de ceux déjà existant afin d'être vraiment résilient en cas de crash.
 
@@ -57,4 +60,23 @@ Le résolveur dns principal de l'entreprise se trouve sur le vps de julien. Acce
 
 Le résolveur "hybride" se trouve sur le vps de Pierre. Il contient les RR et CNAME nécessaires à l'accès à l'intranet. 
 
-Tous les fichiers de configuration concernant le dns peuvent se trouver dans le [repository github](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/dns) du projet. 
+Tous les fichiers de configuration concernant le dns peuvent se trouver dans le [repository github](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/dns) du projet.
+
+Les fichiers qu'il a fallu modifié/configurés entièrement : 
+* `bind/named.conf.local` : gestion des zones, et donc du domaine wt20.ephec-ti.be avec le lien vers le fichier de zone proprement dit db.wt20.ephec-ti.be.
+* `bind/named.conf.options` : contient toutes les options nécessaires à la configuration du serveur dns et notamment l'autorisation de la récursion ou non et donc si le serveur est un SOA ou un résolveur dns.
+* `bind/db.wt20.ephec-ti.be` : fichier de zone comportant tous les Resource Record de la zone.
+* `docker-compose.yml` : fichier contenant la configuration permettant de lancer le service dns sur le serveur, mappant notamment les chemins locaux des fichiers aux chemins interne de l'image Bind9. On y trouve aussi le mappage des ports HOST:DOCKER précisant quels ports sont liés entre le serveur et le docker.
+* `resolv.conf` : contenant une seule ligne, il définit le serveur comme nameserver pour le domaine.
+
+##### Problèmes rencontrés : 
+* Analyser la demande et imaginer les ressources nécessaires à mettre en place.
+* Revenir sur Bind et ses fichiers de configurations, les TP du premier quadri sur le sujet n'avait pas été les plus faciles et il a fallu s'y replonger et revoir la théorie.
+* Au niveau du docker-compose, lié les fichiers en local avec leurs chemins sur le docker respectifs. 
+* Au niveau du fichier de zone, il y a eu un long blocage dû à l'oubli d'un point à la fin du chemin lié à `$ORIGIN`
+* Le plus long blocage rencontré, au moment du `docker-compose up`, le service ne voulait pas démarré car il n'arrivait pas à trouver le fichier de zone. Il a fallu longtemps avant de trouver le bon PATH dans le fichier `named.conf.local`
+
+##### Reste à implémenter : 
+* gérer les accès aux différents sites, pour l'instant, tout le monde a accès à tout, qu'on soit dans l'entreprise ou en dehors. Avantage, l'extérieur sait accéder au site de l'entreprise, l'entreprise sait accéder à internet. 
+* implémenter un serveur dns secondaire de secours, séparés physiquement du premier en cas de crash.
+* implémenté la résolution inverse (facultatif)
