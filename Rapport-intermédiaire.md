@@ -80,3 +80,6 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 * gérer les accès aux différents sites, pour l'instant, tout le monde a accès à tout, qu'on soit dans l'entreprise ou en dehors. Avantage, l'extérieur sait accéder au site de l'entreprise, l'entreprise sait accéder à internet. 
 * implémenter un serveur dns secondaire de secours, séparés physiquement du premier en cas de crash.
 * implémenté la résolution inverse (facultatif)
+
+### Schéma
+#### Schéma physique
