@@ -62,6 +62,11 @@ Le reverse proxy qui permet la gestion des différents sites web ainsi que les s
 
 Les fichiers de configuration de NGinx ainsi que les deux sites statiques se trouvent dans [`/nginx/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/nginx/). Le site dynamique, le dockerfile associé et le script d'initialisation de la base de donné se trouvent dans [`/flask/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/flask/). Le docker-compose s'appelle `julien_docker-compose.yml` et se trouve à la racine.
 
+##### Problèmes rencontrés : 
+
+##### Reste à implémenter : 
+
+
 #### DNS
 Le SOA principal se trouve sur le vps de martin, il contient les RR et les CNAME nécessaires à l'accession des sites statiques et dynamique de l'entreprise. 
 
@@ -88,7 +93,7 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 ##### Reste à implémenter : 
 * gérer les accès aux différents sites, pour l'instant, tout le monde a accès à tout, qu'on soit dans l'entreprise ou en dehors. Avantage, l'extérieur sait accéder au site de l'entreprise, l'entreprise sait accéder à internet. 
 * implémenter un serveur dns secondaire de secours, séparés physiquement du premier en cas de crash.
-* implémenté la résolution inverse (facultatif)
+* implémenter la résolution inverse (facultatif)
 
 ### Schéma
 #### Schéma physique
