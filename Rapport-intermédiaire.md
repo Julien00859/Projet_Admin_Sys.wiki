@@ -22,9 +22,8 @@ Nous sommes partis sur NGinx, un reverse proxy faisant également office de serv
 
 Afin de répondre au cahier des charges, nous avons mis en place plusieurs virtualhost: `www`, `b2b` et `intranet`
 
-* Le site `www` est directement géré par NGinx et présente du contenu uniquement statique
-* Le site `intranet` est également géré par NGinx pour du contenu statique, la particularité est qu'il est protégé par une access-list au cas où un utilisateur _forge_ une requête pour y accéder (il n'est pas _visible_ depuis l'extérieur)
-* Le site `b2b` est relégué à un autre serveur web pour gérer le contenu dynamique. Pour ce serveur dynamique, nous avons utilisé _Flask_ qui est un microframework web pour python.
+* Les site `www` et `intranet` sont directement gérés par [https://github.com/Julien00859/Projet_Admin_Sys/wiki/NGINX](NGinx) et présentent du contenu uniquement statique. Le site de l'intranet a la particularité d'être protégé par une liste d'accès.
+* Le site `b2b` est relégué à [https://github.com/Julien00859/Projet_Admin_Sys/wiki/Flask](Flask) et possède une couche de persistance fournie par [https://github.com/Julien00859/Projet_Admin_Sys/wiki/PostgreSQL](PostgreSQL)
 
 #### Serveur dns
 De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software). 
@@ -61,7 +60,7 @@ Dans notre projet, les seuls pc's de l'entreprise sont les serveurs ovh, donc le
 
 Le reverse proxy qui permet la gestion des différents sites web ainsi que les sites se trouvent sur le vps de julien. Le site `www` ainsi que le site `intranet` sont tous deux directement géré par NGinx. Tandis que le site dynamique `b2b` est géré par Flask avec une persistance des données via PostgreSQL.
 
-Les fichiers de configuration de NGinx ainsi que les deux sites statiques se trouvent dans [`/nginx/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/nginx/). Le site dynamique, le dockerfile associé et le script d'initialisation de la base de donné se trouvent dans [`/flask/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/flask/). Le docker-compose 
+Les fichiers de configuration de NGinx ainsi que les deux sites statiques se trouvent dans [`/nginx/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/nginx/). Le site dynamique, le dockerfile associé et le script d'initialisation de la base de donné se trouvent dans [`/flask/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/flask/). Le docker-compose s'appelle `julien_docker-compose.yml` et se trouve à la racine.
 
 #### DNS
 Le SOA principal se trouve sur le vps de martin, il contient les RR et les CNAME nécessaires à l'accession des sites statiques et dynamique de l'entreprise. 
