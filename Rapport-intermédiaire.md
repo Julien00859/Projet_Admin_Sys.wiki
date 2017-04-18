@@ -64,23 +64,23 @@ Les fichiers de configuration de NGinx ainsi que les deux sites statiques se tro
 
 ##### Problèmes rencontrés : 
 
-1) L'image officiel de nginx ne prévoit pas l'utilisation des dossiers `/etc/nginx/sites-available` et `/etc/nginx/sites-available`, toute la configuration se fait au travers du fichier `/etc/nginx/nginx.conf`
+* L'image officiel de nginx ne prévoit pas l'utilisation des dossiers `/etc/nginx/sites-available` et `/etc/nginx/sites-available`, toute la configuration se fait au travers du fichier `/etc/nginx/nginx.conf`
 
-2) La directive `index` (bloc `server`) n'est pas encore prise en compte [#3](../issues/3)
+* La directive `index` (bloc `server`) n'est pas encore prise en compte [#3](../issues/3)
 
-3) La directive `proxy_pass` (bloc `server`) retournais une erreur `502 - Bad Gateway` alors que le serveur web en aval tournait [#4](../issues/4)
+* La directive `proxy_pass` (bloc `server`) retournais une erreur `502 - Bad Gateway` alors que le serveur web en aval tournait [#4](../issues/4)
 
-4) Le passage en HTTPS a rencontré de nombreux problèmes parmi lesquels:
+* Le passage en HTTPS a rencontré de nombreux problèmes parmi lesquels:
 
-    1) Let's Encrypt n'arrivait pas à joindre le serveur pour générer les certificats
+    * Let's Encrypt n'arrivait pas à joindre le serveur pour générer les certificats
 
-    2) La redirection de HTTP vers HTTPS se faisait sur un seul site
+    * La redirection de HTTP vers HTTPS se faisait sur un seul site
 
-    3) Le passage d'une configuration standalone vers une configuration docker ne s'est pas fait en dix minutes [#8](../issues/8)
+    * Le passage d'une configuration standalone vers une configuration docker ne s'est pas fait en dix minutes [#8](../issues/8)
 
-5) La connexion depuis le serveur web ne fonctionnait pas [#5](../issues/5)
+* La connexion depuis le serveur web ne fonctionnait pas [#5](../issues/5)
 
-6) Le script d'initialisation de la table `product` et l'insertion des données n'était pas chargé au lancement [#6](../issues/6)
+* Le script d'initialisation de la table `product` et l'insertion des données n'était pas chargé au lancement [#6](../issues/6)
 
 #### DNS
 Le SOA principal se trouve sur le vps de martin, il contient les RR et les CNAME nécessaires à l'accession des sites statiques et dynamique de l'entreprise. 
