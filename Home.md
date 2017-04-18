@@ -11,6 +11,7 @@ Sur chaque machine:
 * Arrêter (si nécessaire) tous les services de la machine courante
 * Relancer tous les services
 
+Commandes: 
 
     pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
     vps$ sudo -iu <vps-owner>
