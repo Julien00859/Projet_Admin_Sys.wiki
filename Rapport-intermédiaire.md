@@ -22,8 +22,8 @@ Nous sommes partis sur NGinx, un reverse proxy faisant également office de serv
 
 Afin de répondre au cahier des charges, nous avons mis en place plusieurs virtualhost: `www`, `b2b` et `intranet`
 
-* Les site `www` et `intranet` sont directement gérés par [https://github.com/Julien00859/Projet_Admin_Sys/wiki/NGINX](NGinx) et présentent du contenu uniquement statique. Le site de l'intranet a la particularité d'être protégé par une liste d'accès.
-* Le site `b2b` est relégué à [https://github.com/Julien00859/Projet_Admin_Sys/wiki/Flask](Flask) et possède une couche de persistance fournie par [https://github.com/Julien00859/Projet_Admin_Sys/wiki/PostgreSQL](PostgreSQL)
+* Les site `www` et `intranet` sont directement gérés par [NGinx](https://github.com/Julien00859/Projet_Admin_Sys/wiki/NGINX) et présentent du contenu uniquement statique. Le site de l'intranet a la particularité d'être protégé par une liste d'accès.
+* Le site `b2b` est relégué à [Flask](https://github.com/Julien00859/Projet_Admin_Sys/wiki/Flask) et possède une couche de persistance fournie par [PostgreSQL](https://github.com/Julien00859/Projet_Admin_Sys/wiki/PostgreSQL)
 
 #### Serveur dns
 De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software). 
