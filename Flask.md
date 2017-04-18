@@ -16,4 +16,5 @@ Flask est un micro-framework web pour python qui permet d'écrire des serveurs w
 * [Flask sur PythonFullStack](https://www.fullstackpython.com/flask.html)
 * [Flask mega-tutorial](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world)
 * [Flask chez O'Reilly](http://shop.oreilly.com/product/0636920031116.do)
+* [Flask doc](http://flask.pocoo.org/)
 * [Psycopg2 doc](http://initd.org/psycopg/docs/index.html)
