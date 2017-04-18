@@ -11,11 +11,13 @@ Sur chaque machine:
 * Arrêter (si nécessaire) tous les services de la machine courante
 * Relancer tous les services
 
+
     pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
     vps$ sudo -iu <vps-owner>
     vps$ cd ~
     vps$ docker-compose stop
     vps$ docker-compose start
+
 
 ## Troubleshooting
 
