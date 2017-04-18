@@ -21,7 +21,7 @@ Ne pas oublier de recharger la configuration au moyen de `systemctl reload sshd`
 
 4) Oublie du mot de passe
 
-5) Faut pas abuser, ya pas de n°4, on est déjà assez pas doué comme ça xD
+5) Faut pas abuser, ya pas de n°5, on est déjà assez pas doué comme ça xD
 
 ## Clef
 
