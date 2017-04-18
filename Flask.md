@@ -10,3 +10,10 @@ Flask est un micro-framework web pour python qui permet d'écrire des serveurs w
 1) La connexion à la base de donnée ne s'effectuais pas [#5](../issues/5)
 
 2) NGinx ne parvenait pas à reverse-proxy les requêtes vers Flask [#4](../issues/4)
+
+## Sources
+
+* [Flask sur PythonFullStack](https://www.fullstackpython.com/flask.html)
+* [Flask mega-tutorial](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world)
+* [Flask chez O'Reilly](http://shop.oreilly.com/product/0636920031116.do)
+* [Psycopg2 doc](http://initd.org/psycopg/docs/index.html)
