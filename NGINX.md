@@ -15,3 +15,8 @@ NGinx est à la fois un reverse-proxy, un serveur de cache et un serveur web. No
     2) La redirection de HTTP vers HTTPS se faisait sur un seul site
 
     3) Le passage d'une configuration standalone vers une configuration docker ne s'est pas fait en dix minutes
+
+## Sources
+
+* [NGinx](https://nginx.com)
+* [Let's Encrypt](https://letsencrypt.org/)
