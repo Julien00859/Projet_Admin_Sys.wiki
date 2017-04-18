@@ -17,9 +17,14 @@ Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les
 
 ### Solutions techniques
 #### Serveur web
-Les solutions sont multiples seulement les deux principaux serveurs web utilisés aujourd'hui sont Nginx et Apache. 
 
-Nous avons décidé d'utiliser Nginx car ...
+Nous sommes partis sur NGinx, un reverse proxy faisant également office de serveur http/https et de load-balancer. Une image officiel est disponible sur le docker hub en version alpine (très légère).
+
+Afin de répondre au cahier des charges, nous avons mis en place plusieurs virtualhost: `www`, `b2b` et `intranet`
+
+* Le site `www` est directement géré par NGinx et présente du contenu uniquement statique
+* Le site `intranet` est également géré par NGinx pour du contenu statique, la particularité est qu'il est protégé par une access-list au cas où un utilisateur _forge_ une requête pour y accéder (il n'est pas _visible_ depuis l'extérieur)
+* Le site `b2b` est relégué à un autre serveur web pour gérer le contenu dynamique. Pour ce serveur dynamique, nous avons utilisé _Flask_ qui est un microframework web pour python.
 
 #### Serveur dns
 De nombreuses solution softwares sont disponibles en matière de [software dns](https://en.wikipedia.org/wiki/Comparison_of_DNS_server_software). 
