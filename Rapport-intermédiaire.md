@@ -65,21 +65,13 @@ Les fichiers de configuration de NGinx ainsi que les deux sites statiques se tro
 ##### Problèmes rencontrés : 
 
 * L'image officiel de nginx ne prévoit pas l'utilisation des dossiers `/etc/nginx/sites-available` et `/etc/nginx/sites-available`, toute la configuration se fait au travers du fichier `/etc/nginx/nginx.conf`
-
 * La directive `index` (bloc `server`) n'est pas encore prise en compte [#3](../issues/3)
-
 * La directive `proxy_pass` (bloc `server`) retournais une erreur `502 - Bad Gateway` alors que le serveur web en aval tournait [#4](../issues/4)
-
 * Le passage en HTTPS a rencontré de nombreux problèmes parmi lesquels:
-
     * Let's Encrypt n'arrivait pas à joindre le serveur pour générer les certificats
-
     * La redirection de HTTP vers HTTPS se faisait sur un seul site
-
     * Le passage d'une configuration standalone vers une configuration docker ne s'est pas fait en dix minutes [#8](../issues/8)
-
 * La connexion depuis le serveur web ne fonctionnait pas [#5](../issues/5)
-
 * Le script d'initialisation de la table `product` et l'insertion des données n'était pas chargé au lancement [#6](../issues/6)
 
 #### DNS
