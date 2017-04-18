@@ -23,5 +23,5 @@ Commandes:
 ## Troubleshooting
 
 * Ouvrir une _issue_ sur ce repo afin de détailler toute la démarche de résolution.
-* Identifier le problème: service inaccessible, accès non-autorisé, service lent
-*  
+* Identifier le problème: service inaccessible, accès non-autorisé, service lent, ...
+* Une fois le problème identifier, suivre la démarche pour ce problème spécifique
