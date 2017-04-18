@@ -58,6 +58,11 @@ Dans notre projet, les seuls pc's de l'entreprise sont les serveurs ovh, donc le
 ### Solution déployée
 
 #### Web
+
+Le reverse proxy qui permet la gestion des différents sites web ainsi que les sites se trouvent sur le vps de julien. Le site `www` ainsi que le site `intranet` sont tous deux directement géré par NGinx. Tandis que le site dynamique `b2b` est géré par Flask avec une persistance des données via PostgreSQL.
+
+Les fichiers de configuration de NGinx ainsi que les deux sites statiques se trouvent dans [`/nginx/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/nginx/). Le site dynamique, le dockerfile associé et le script d'initialisation de la base de donné se trouvent dans [`/flask/`](https://github.com/Julien00859/Projet_Admin_Sys/tree/master/flask/). Le docker-compose 
+
 #### DNS
 Le SOA principal se trouve sur le vps de martin, il contient les RR et les CNAME nécessaires à l'accession des sites statiques et dynamique de l'entreprise. 
 
