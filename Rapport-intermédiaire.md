@@ -104,4 +104,7 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 ### Schéma
 #### Schéma physique
 
+![truc](![truc](https://puu.sh/vox1h/4412445fd7.png))
+
+#### Schéma logique
 ![truc](https://puu.sh/vox1h/4412445fd7.png)
