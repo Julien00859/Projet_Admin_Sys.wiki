@@ -92,3 +92,5 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 
 ### Schéma
 #### Schéma physique
+
+![truc](https://puu.sh/vowF7/467f68fbdc.png)
