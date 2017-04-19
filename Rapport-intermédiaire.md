@@ -104,7 +104,7 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 ### Schéma
 #### Schéma physique
 
-![physic](https://puu.sh/voz7I/2d4dced998.png)
+![physic](../raw/master/physic_diagram.png)
 
 #### Schéma logique
 ![logic](../raw/master/logic_diagram.png)
