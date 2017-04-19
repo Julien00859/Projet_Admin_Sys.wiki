@@ -107,4 +107,4 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 ![physic](https://puu.sh/voz7I/2d4dced998.png)
 
 #### Schéma logique
-![logic](https://puu.sh/vpCfe/d774da09a3.png)
+![logic](../blob/master/AdminSYS.pdf)
