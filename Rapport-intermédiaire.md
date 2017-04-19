@@ -107,4 +107,4 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 ![physic](https://puu.sh/voz7I/2d4dced998.png)
 
 #### Schéma logique
-![logic](../blob/master/logic_shem.png)
+![logic](../raw/master/logic_diagram.pdf)
