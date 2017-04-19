@@ -2,7 +2,7 @@ NGinx est à la fois un reverse-proxy, un serveur de cache et un serveur web. No
 
 ## Problèmes rencontrés
 
-1) L'image officiel de nginx ne prévoit pas l'utilisation des dossiers `/etc/nginx/sites-available` et `/etc/nginx/sites-available`, toute la configuration se fait au travers du fichier `/etc/nginx/nginx.conf`
+1) L'image officiel de nginx ne prévoit pas l'utilisation des dossiers `/etc/nginx/sites-available` et `/etc/nginx/sites-available` mais au travers du dossier `/etc/nginx/nginx.conf`
 
 2) La directive `index` (bloc `server`) n'est pas encore prise en compte [#3](../issues/3)
 
