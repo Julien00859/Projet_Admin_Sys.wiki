@@ -14,7 +14,8 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 * Revenir sur Bind et ses fichiers de configurations, les TP du premier quadri sur le sujet n'avait pas été les plus faciles et il a fallu s'y replonger et revoir la théorie.
 * Au niveau du docker-compose, lié les fichiers en local avec leurs chemins sur le docker respectifs. 
 * Au niveau du fichier de zone, il y a eu un long blocage dû à l'oubli d'un point à la fin du chemin lié à `$ORIGIN`
-* Le plus long blocage rencontré, au moment du `docker-compose up`, le service ne voulait pas démarré car il n'arrivait pas à trouver le fichier de zone. Il a fallu longtemps avant de trouver le bon PATH dans le fichier `named.conf.local`
+* Le plus long blocage rencontré, au moment du `docker-compose up`, le service ne voulait pas démarré car il n'arrivait pas à trouver le fichier de zone. Il a fallu longtemps avant de trouver le bon PATH dans le fichier `named.conf.local`.
+* l'ordre des déclarations des RR's dans le fichier de zone semble avoir de l'importance, je voulais séparer logiquement les différents RR's selon le service auxquels ils appartenaient. Cependant la zone `wt20.ephec-ti.be` n'a bien voulu se charger que quand j'ai déclaré le RR de type MX de la zone après le SOA et le NS.
 ### Reste à implémenter : 
 * Séparer le SOA et le résolveur, au minimum logiquement, idéalement physiquement.
 * gérer les accès aux différents sites, pour l'instant, tout le monde a accès à tout, qu'on soit dans l'entreprise ou en dehors. Avantage, l'extérieur sait accéder au site de l'entreprise, l'entreprise sait accéder à internet. Désavantage, sécurité, tout le monde sait accéder partout, notamment l'extérieur sait accéder à l'intranet censé être réservé aux employés de l'entreprise.
