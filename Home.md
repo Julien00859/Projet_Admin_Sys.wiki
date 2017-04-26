@@ -7,7 +7,7 @@ Sur chaque machine:
 
 * Accéder à un vps depuis votre pc au moyen de votre identifiant et de votre clé d'accès.
 * Une fois connecter, aller sur le compte du propriétaire du vps.
-* Se déplacer sur le répertoire home de cet utilisateur
+* Se déplacer sur le répertoire home de cet utilisateur, ensuite dans le dossier `Projet_Sys_Admin` ensuite dans le dossier au même nom que l'utilisateur.
 * Arrêter (si nécessaire) tous les services de la machine courante
 * Relancer tous les services
 
@@ -15,10 +15,23 @@ Commandes:
 
     pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
     vps$ sudo -iu <vps-owner>
-    vps$ cd ~
+    vps$ cd ~/Projet_Admin_Sys/<vps-owner>
     vps$ docker-compose stop
     vps$ docker-compose start
 
+## Gestion des comptes mail
+
+* Accéder à un vps depuis votre pc au moyen de votre identifiant et de votre clé d'accès.
+* Une fois connecter, aller sur le compte du propriétaire du vps.
+* Se déplacer sur le répertoire home de cet utilisateur, ensuite dans le dossier `Projet_Admin_Sys`, ensuite dans le dossier `pierre`
+* Un exécutable nommé `setup.sh` permet d'ajouter, de retirer et de modifier des utilisateurs
+
+Commandes: 
+
+    pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
+    vps$ sudo -iu <vps-owner>
+    vps$ cd ~/Projet_Admin_Sys/<vps-owner>
+    vps$ ./setup.sh
 
 ## Troubleshooting
 
