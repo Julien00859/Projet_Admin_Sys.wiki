@@ -41,7 +41,6 @@ Pour l'intranet, nous avons décidé de dédié un serveur "hybride" à ce sujet
 La gestion des mails repose sur trois protocoles que sont SMTP (envoi), IMAP (consultation) et POP (récupération). En plus de nécessiter de ces trois protocoles, un service de mail efficace doit pouvoir filtrer les messages indésirable que sont les spams et les virus. Dans notre cas, les utilisateurs doivent pouvoir consulter leurs mails depuis plusieurs endroits, nous avons donc privilégié l’utilisation d’IMAP à POP. Afin que celui-ci puisse consulter ses messages également depuis un environnement publique non-sécurisé, la connexion au serveur de consultation doit pouvoir se faire de manière chiffrée.
 
 ### Procédures de validations 
-#### À partir d'un browser sur un pc externe à l'entreprise
 * L'adresse <https://www.wt20.ephec-ti.be/index.html> renvoie la page HTML statique correspondante.
 * L'adresse <https://b2b.wt20.ephec-ti.be/db> renvoie le résultat d'une adresse simple adressée à la database sous la forme d'un tableau associatif.
 * L'adresse <https://b2b.wt20.ephec-ti.be/now> renvoie l'heure exacte et donc prouve que la page web répond toujours dynamiquement.
