@@ -43,7 +43,7 @@ Pour la résolution DNS (accès à internet et accès de l'extérieur aux sites 
 
 Pour l'intranet, nous avons décidé de dédié un serveur "hybride" à ce sujet. Concrètement il s'agit d'un serveur SOA configuré chez les hôtes comme second résolveur dns. Le glue record du SOA n'est pas transmis aux SOA du domaine supérieur de sorte qu'il soit invisible aux yeux du monde. Une tentative interne d'accès à l'intranet passera alors par le résolveur "hybride" (le premier n'apportant pas de réponses) qui renverra directement le RR du serveur web gérant l'intranet.
 
-#### Mails
+#### Serveurs mail
 
 Après la tentative infructueuse de mettre en place postfix et dovecot from scratch, nous avons décidé d'utiliser l'image [docker-mailserver](https://github.com/tomav/docker-mailserver) de Thomas VIAL, cette image propose out-of-the-box des scripts de configuration automatique pour Postfix (serveur SMTP), Dovecot (serveur IMAP), ClamAV (anti-virus), SpamAssassin (anti-spam) et d'autres outils de sécurité. La configuration de SSL s'est fait via LetsEncrypt.
 
@@ -57,8 +57,8 @@ Après la tentative infructueuse de mettre en place postfix et dovecot from scra
 * L'adresse <https://intranet.wt20.ephec-ti.be> est accessible depuis l'intérieur.
 * L'accès à toutes ces pages (depuis l'extérieur) prouvent également que le SOA joue bien son rôle et est connu par le nameserver du domaine supérieur.
 * L'accès à l'intranet prouve que le SOA interne fait son boulot.
-* Les emails envoyés depuis une des adresses employé arrivent directement dans la mailbox du destinataire (pas les spam)
-* Les emails envoyés depuis l'extérieur à une des adresses employé sont accessibles par cet employés.
+* Les emails envoyés depuis une des adresses d'employé arrivent directement dans la mailbox du destinataire (pas les spam)
+* Les emails envoyés depuis l'extérieur à une des adresses d'employé sont accessibles par cet employés.
 
 ### Solution déployée
 
