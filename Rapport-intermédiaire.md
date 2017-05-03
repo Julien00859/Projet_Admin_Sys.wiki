@@ -111,7 +111,6 @@ Les serveurs d'envoi et de consultation des mails se trouvent sur le vps de pier
 
 * Autant Postfix que Dovecot ont des documentations très obscure, il a été très compliqué de les faire fonctionner étant donné le retard que nous avions pris.
 * Notre client mail (thunderbird) ne validait pas nos certificats.
-* Gmail redirigeait tous nos mails en spam.
 
 ### Schéma
 #### Schéma physique
