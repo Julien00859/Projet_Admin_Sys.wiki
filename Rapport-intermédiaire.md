@@ -20,7 +20,7 @@
 
 - L'employé peut utiliser n'importe quel client mail pour consulter ses messages et en envoyer.
 
-- Deux adresses ([b2b@woodytoys.be](mailto:b2b@wt20.ephec-ti.be) et [contact@woodytoys.be](mailto:contact@wt20.ephec-ti.be) sont redirigés vers la secrétaire.
+- Deux adresses ([b2b@woodytoys.be](mailto:b2b@wt20.ephec-ti.be) et [contact@woodytoys.be](mailto:contact@wt20.ephec-ti.be)) sont redirigés vers la boite mail de la secrétaire.
 
 Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les requêtes HTTP(S) qu'il reçoit et d'afficher les pages web demandées correspondant aux trois adresses de l'entreprise. L'entreprise a également besoin d'un serveur DNS cache (un résolveur DNS) afin de pouvoir accéder à internet et un serveur DNS (SOA) qui permettra au monde entier d'accéder aux deux sites publics de l'entreprise. En fonction de la solution choisie, on implémentera un serveur dns supplémentaires pour l'intranet ou des listes d'accès spécifiques sur le nameserver de l'intranet. Concernant les emails, un serveur de mail doit gérer les protocoles SMTP et IMAP et permettre l'authentification sécurisé des employés via SSL.
 
