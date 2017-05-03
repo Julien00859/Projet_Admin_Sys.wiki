@@ -6,17 +6,13 @@ Dovecot est un serveur IMAP/POP3 pour linux, il permet de télécharger/visionne
 
 De nombreux problèmes quant à la configuration de la paire Postfix/Dovecot ont été rencontré:
 
-1) Le sérieux manque de tutoriel précis et exhaustif en ligne
-
-2) La documentation officiel très peut compréhensible et qui a très mal vieilli
-
-3) Sur dovecot, le trop grand nombre de fichier à configurer
-
-4) Sur postfix, la configuration totalement obscure sans aucun commentaire
-
-5) La gestion de TLS
-
-6) Les logs systèmes des deux services
+1) Le sérieux manque de tutoriel précis et exhaustif en ligne.
+2) La documentation officiel très peut compréhensible et qui a très mal vieilli.
+3) Sur dovecot, le trop grand nombre de fichier à configurer.
+4) Sur postfix, la configuration totalement obscure sans aucun commentaire.
+5) Concernant la containerisation:
+	1) La bibliothèque de log qu'utilise Dovecot n'est pas installé de base sur un debian-jessie minimal et n'est pas non plus installé en temps que dépendance de Dovecot.
+	2) L'exécutable de postfix ne propose pas de se lancer en foreground, il a fallu développer un script bash qui reste en foreground tant que le pid de postfix existe.
 
 ## Sources
 

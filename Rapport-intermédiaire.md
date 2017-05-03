@@ -7,20 +7,13 @@
 <https://github.com/reyt6/Projet_Admin_Sys_Pierre>
 
 ### Cahier des charges 
-
-- Un site web statique pour pouvoir présenter leur entreprise et leurs produits aux clients potentiels dont l'adresse est [www.woodytoys.be](https://www.wt20.ephec-ti.be/index.html).
-
-- Un site e-commerce dynamique B2B, dont l’adresse sera [b2b.woodytoys.be](https://b2b.wt20.ephec-ti.be/db), qui permettra aux revendeurs de passer leurs commandes. Le site devra faire la connexion avec une base de données.
-
-- L'entreprise veut bénéficier également d'un intranet qui n'est accessible que par les employés à l'adresse [intranet.woodytoys.be](https://intranet.wt20.ephec-ti.be). 
-
-- Un accès internet pour tous les employés en plus de leur accès à l'intranet.
-
-- Chaque employé doit avoir sa propre adresse email
-
-- L'employé peut utiliser n'importe quel client mail pour consulter ses messages et en envoyer.
-
-- Deux adresses ([b2b@woodytoys.be](mailto:b2b@wt20.ephec-ti.be) et [contact@woodytoys.be](mailto:contact@wt20.ephec-ti.be)) sont redirigés vers la boite mail de la secrétaire.
+* Un site web statique pour pouvoir présenter leur entreprise et leurs produits aux clients potentiels dont l'adresse est [www.woodytoys.be](https://www.wt20.ephec-ti.be/index.html).
+* Un site e-commerce dynamique B2B, dont l’adresse sera [b2b.woodytoys.be](https://b2b.wt20.ephec-ti.be/db), qui permettra aux revendeurs de passer leurs commandes. Le site devra faire la connexion avec une base de données.
+* L'entreprise veut bénéficier également d'un intranet qui n'est accessible que par les employés à l'adresse [intranet.woodytoys.be](https://intranet.wt20.ephec-ti.be). 
+* Un accès internet pour tous les employés en plus de leur accès à l'intranet.
+* Chaque employé doit avoir sa propre adresse email
+* L'employé peut utiliser n'importe quel client mail pour consulter ses messages et en envoyer.
+* Deux adresses ([b2b@woodytoys.be](mailto:b2b@wt20.ephec-ti.be) et [contact@woodytoys.be](mailto:contact@wt20.ephec-ti.be)) sont redirigés vers la boite mail de la secrétaire.
 
 Concrètement, le client a besoin d'un serveur web qui se chargera de gérer les requêtes HTTP(S) qu'il reçoit et d'afficher les pages web demandées correspondant aux trois adresses de l'entreprise. L'entreprise a également besoin d'un serveur DNS cache (un résolveur DNS) afin de pouvoir accéder à internet et un serveur DNS (SOA) qui permettra au monde entier d'accéder aux deux sites publics de l'entreprise. En fonction de la solution choisie, on implémentera un serveur dns supplémentaires pour l'intranet ou des listes d'accès spécifiques sur le nameserver de l'intranet. Concernant les emails, un serveur de mail doit gérer les protocoles SMTP et IMAP et permettre l'authentification sécurisé des employés via SSL.
 
@@ -45,8 +38,7 @@ Pour l'intranet, nous avons décidé de dédié un serveur "hybride" à ce sujet
 
 #### Serveurs mail
 
-Après la tentative infructueuse de mettre en place postfix et dovecot from scratch, nous avons décidé d'utiliser l'image [docker-mailserver](https://github.com/tomav/docker-mailserver) de Thomas VIAL, cette image propose out-of-the-box des scripts de configuration automatique pour Postfix (serveur SMTP), Dovecot (serveur IMAP), ClamAV (anti-virus), SpamAssassin (anti-spam) et d'autres outils de sécurité. La configuration de SSL s'est fait via LetsEncrypt.
-
+La gestion des mails repose sur trois protocoles que sont SMTP (envoi), IMAP (consultation) et POP (récupération). En plus de nécessiter de ces trois protocoles, un service de mail efficace doit pouvoir filtrer les messages indésirable que sont les spams et les virus. Dans notre cas, les utilisateurs doivent pouvoir consulter leurs mails depuis plusieurs endroits, nous avons donc privilégié l’utilisation d’IMAP à POP. Afin que celui-ci puisse consulter ses messages également depuis un environnement publique non-sécurisé, la connexion au serveur de consultation doit pouvoir se faire de manière chiffrée.
 
 ### Procédures de validations 
 #### À partir d'un browser sur un pc externe à l'entreprise
@@ -59,6 +51,7 @@ Après la tentative infructueuse de mettre en place postfix et dovecot from scra
 * L'accès à l'intranet prouve que le SOA interne fait son boulot.
 * Les emails envoyés depuis une des adresses d'employé arrivent directement dans la mailbox du destinataire (pas les spam)
 * Les emails envoyés depuis l'extérieur à une des adresses d'employé sont accessibles par cet employés.
+* L'employé peut configurer son client mail pour se connecter via SSL/TLS
 
 ### Solution déployée
 
@@ -105,11 +98,13 @@ Les fichiers qu'il a fallu modifié/configurés entièrement :
 
 #### Mail
 
-Les serveurs d'envoi et de consultation des mails se trouvent sur le vps de pierre. Le serveur d'envoi est géré par Postfix tandis que le serveur de consultation est géré par Dovecot. Les mails sont filtrés par SpamAssassin et analysés par ClamAV. La connexion au serveur de consulation <imap.wt20.ephec-ti.be> peut se faire via SSL.
+Notre choix de logiciel s’est porté sur Postfix (SMTP), Dovecot (IMAP), ClamAV (anti-virus) et SpamAssassin (anti-spam).
+Après la tentative infructueuse de contenairiser postfix et dovecot nous-même, nous avons décidé d’utiliser l’image docker-mailserver de Thomas VIAL, cette image propose out-of-the-box des scripts de configuration pour les 4 logiciels cités ci-dessus en plus d’autres outils de sécurité.
 
-##### Problèmes rencontrés
-
-* Autant Postfix que Dovecot ont des documentations très obscure, il a été très compliqué de les faire fonctionner étant donné le retard que nous avions pris.
+##### Problèmes rencontrés:
+* Autant Postfix que Dovecot ont des documentations très obscures, il a été très compliqué de les faire fonctionner étant donné le retard que nous avions pris.
+* La contenairisation a posé des problèmes aux niveaux des logs systèmes: basé sur une image debian minimale, la bibliothèque de log qu’utilise Dovecot n’était pas installée et n’a pas non plus été installée en même temps que Docevot (en temps que dépendance au paquet)
+* Toujours pour la contenairisation, l’exécutable de postfix ne propose aucun mode de lancement en foreground, il a fallu développer sur place un script bash qui restait en foreground tant que postfix était actif (son pid dans /var/run)
 * Notre client mail (thunderbird) ne validait pas nos certificats.
 
 ### Schéma
