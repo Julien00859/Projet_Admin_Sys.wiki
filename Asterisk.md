@@ -63,7 +63,6 @@ Le problème était dans `extension.conf` , la priorité de l'extension était m
 
 ### Reste à implémenter
 
-* Il est possible d'appeler tout le monde mais pour l'instant on entend rien dans aucune communication...
 * La redirection d'appel à partir du poste de la secrétaire
 * implémenter les voicemails.
 * les appels de l'extérieur et vers l'extérieur
