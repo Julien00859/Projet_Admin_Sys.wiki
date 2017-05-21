@@ -15,7 +15,7 @@ Commandes:
 
     pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
     vps$ sudo -iu <vps-owner>
-    vps$ cd ~/Projet_Admin_Sys/<vps-owner>
+    vps$ cd ~/Projet_Admin_Sys_<vps-owner>/
     vps$ docker-compose stop
     vps$ docker-compose start
 
