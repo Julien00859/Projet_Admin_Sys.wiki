@@ -82,7 +82,7 @@ Des ranges de numéro sont prévus en cas d'évolution de la société. Par exem
     -- Auto fallthrough, channel 'SIP/1001-00000007' status is 'UNKNOWN'
 ```
 Le problème était dans `extension.conf` , la priorité de l'extension était mise à 20 au lieu de 1
-
+* L'enregistrement d'un message vocal d'ordinateur à gsm dure 5 secondes maximum et il est impossible d'écouter un message vocal sur gsm.
 ### Reste à implémenter
 
 * La redirection d'appel à partir du poste de la secrétaire, vers le directeur notamment
