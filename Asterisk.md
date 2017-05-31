@@ -6,7 +6,7 @@ Plusieurs fichiers ont servi à la configuration d'asterisk:
 * `extensions.conf` : qui décrit ce qui arrive quand on tel ou tel numéro est appelé, en interne comme en externe.
 * `rtp.conf` : qui permet d'assigner les ports qui vont être ouverts pour la communication rtp.
 * `logger.conf` : ou l'on définit le niveau de log que l'on souhaite et que l'on va surveiller.
-* `voicemail.conf` : ...
+* `voicemail.conf` : contient les règlages généraux pour toutes les boites vocales et les déclarations des boites vocales pour chaque employés de la société.
 
 **Ajout d'un utilisateur interne** 
 Exemple pour le poste fixe de la secrétaire : 
@@ -20,8 +20,22 @@ fullname=poste Fixe Secrétaire
 username=nSecrétaire ; le nom qui apparaitra a l'écran
 secret=***** ; le password qui apparait en clair
 ```
-* pour configurer sa boite mail, ...
-
+* pour configurer sa boite mail, il faut configurer le fichier "voicemail.conf". Dans ce fichier, on déclare un contexte dans lequel toutes les boites vocales seront définies de la manière suivante:
+```
+;extension => mot de passe(numérique), nom de l'employé
+0105=>****,secretaire
+```
+Ensuite, on configure le fichier "users.conf" pour vérifier si le paramètre "hasvoicemail" est bien égal à "yes" dans le contexte "general".
+La dernière étape est d'aller dans le fichier "extension.conf" et y ajouter la fonction "VoiceMail(extension@contexte)" et "VoiceMailMain(extension@VoiceMail). Cette première fonction permet à asterisk de rediriger la personne qui appelle vers la boite vocale de l'extension appelée, si l'employé ne répond pas. La deuxième, permet aux employés d'avoir accès à leur boite vocale. 
+```
+;tous les numéros commencant par 01 sont redirigés vers le compte correspondant dans l'entreprise
+exten=>_0XXX,1,Dial(SIP/${EXTEN},20)
+exten=>_0XXX,2,VoiceMail(${EXTEN}@VoiceMail)
+exten=>_0XXX,3,Hangup()
+;redirection de l'extension vers sa boite vocale respective
+exten=>_*123,1,VoiceMailMain(${CALLERID(num)}@VoiceMail)
+exten=>_*123,2,Hangup()
+```
 **configuration du softphone**  
 
 *Configuration X-Lite*  
@@ -43,6 +57,7 @@ secret=***** ; le password qui apparait en clair
 | *Comptable_2* | 0122 | Unique pour le bureau 2, peut joindre exterieur + interieur sauf directeur |
 | Commerciaux | 0130 | Unique pour le bureau, peut joindre exterieur + interieur sauf directeur |
 | *Commerciaux en déplacement* | 0131 - 0149 | peut joindre exterieur + interieur sauf directeur |
+| VoiceMail | *123 |  |
 
 Des ranges de numéro sont prévus en cas d'évolution de la société. Par exemple le 0 devant les numéros représente un site de WoodyToys, chaque site de WoodyToys pourra être identifié par un numéro. Autre exemple, si un nouveau bureau de comptable est créé, il reste des numéros dans le range 120-129, ce qui permet une continuité logique des numéros même si la société s'agrandit.
  
