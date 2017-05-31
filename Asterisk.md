@@ -1,16 +1,3 @@
-# Rapport mission 3 : Mise en place de la voix sur IP
-
-### Cahier des charges
-
-Notre entreprise WoodyToys désire être accessible à travers la VoIP depuis internet aussi bien sur softphone que sur poste de téléphonie IP. Plusieurs critères sont précisés quant à l'implémentation finale. 
-* Tous les appels externes à l'entreprise doivent aboutir sur le poste de la secrétaire qui dispose d'un PC muni d'un softphone.
-* Les communications entre les employés de l'entreprise doit être possible en interne, comme depuis l'extérieur. Seulement les appels vers le directeur doivent obligatoirement transiter par la secrétaire.
-* Les ouvriers doivent disposer d'un poste fixe qui peut joindre les autres département internes à WoodyToys.
-* Les deux bureaux du service comptable sont munis d'un poste fixe, il est possible d'appeler chaque poste par un numéro unique ou d'appeler les deux postes en alternance via un numéro unique.
-* Les commerciaux ont un poste fixe dans leur bureau et leurs comptes doit fonctionner même en dehors du réseau de l'entreprise en cas de déplacement.
-* Le directeur a un numéro qui peut joindre tout le monde.
-* Tout le monde doit disposer d'une boite vocale.
-
 ### Besoin software/hardware
 
 Il est nécessaire de disposer d'un serveur VoIP pour l'entreprise ainsi qu'un plan détaillé de numérotation de l'entreprise. Des logiciels softphones doivent être installés sur le PC de la secrétaire et les smartphones des commerciaux. Il faut acheter et configurer 4 postes de téléphone IP fixes.
@@ -48,13 +35,6 @@ Sur smartphone, nous utilisons CSipSimple. Gratuit lui aussi, léger, il a le gr
 | *Commerciaux en déplacement* | 0131 - 0149 | peut joindre exterieur + interieur sauf directeur |
 
 Des ranges de numéro sont prévus en cas d'évolution de la société. Par exemple le 0 devant les numéros représente un site de WoodyToys, chaque site de WoodyToys pourra être identifié par un numéro. Autre exemple, si un nouveau bureau de comptable est créé, il reste des numéros dans le range 120-129, ce qui permet une continuité logique des numéros même si la société s'agrandit.
-
-### Tests
-* Un téléphone SIP externe à WoddyToys (qui n'est pas enregistrer sur le serveur SIP de WoodyToys) doit pouvoir joindre WoodyToys au travers de la secrétaire en appelant `contact@wt20.ephec-ti.be`.
-* N'importe quel employé qui tente d'appeler le directeur tombe sur la secrétaire.
-* un compte de commercial en dehors du réseau de l'entreprise peut appeler d'autres département.
-* N'importe quel employé peut joindre n'importe quel autre employé (excepté le directeur).
-* Quand on appelle le numéro unique du bureau des comptables, les deux téléphones doivent sonner en alternance jusqu'à ce que l'un décroche.
  
 ### Problèmes rencontrés 
 
