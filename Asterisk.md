@@ -9,15 +9,15 @@ Plusieurs fichiers ont servi à la configuration d'asterisk:
 * voicemail. conf : ou sont défniis les réglages concernant les voicemails des utilisateurs.
 
 **Ajout d'un utilisateur interne** 
-Exemple pour le poste fixe des ouvriers : 
+Exemple pour le poste fixe de la secrétaire : 
 * Dans `users.conf`, venir ajouter un contexte pour cet utilisateur tel que : 
 ```
 ; ici on utilise le template (posteFixe), pour les utilisateurs mobiles, utiliser le template (mobile)
 ; la seule différence est que l'un a une adresse ip fixe et l'autre aps
-[0110](posteFixe) ; 0110 est le nom d'utilisateur, préfixe d'appel
+[0105](posteFixe) ; 0105 est le nom d'utilisateur, préfixe d'appel
 context=WT ; le contexte auquel il appartient
-fullname=poste Fixe Ouvriers 
-username=pfOuvriers ; le nom qui apparaitra a l'écran
+fullname=poste Fixe Secrétaire 
+username=nSecrétaire ; le nom qui apparaitra a l'écran
 secret=***** ; le password qui apparait en clair
 ```
 * pour configurer sa boite mail, ...
