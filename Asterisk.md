@@ -6,7 +6,7 @@ Plusieurs fichiers ont servi à la configuration d'asterisk:
 * `extensions.conf` : qui décrit ce qui arrive quand on tel ou tel numéro est appelé, en interne comme en externe.
 * `rtp.conf` : qui permet d'assigner les ports qui vont être ouverts pour la communication rtp.
 * `logger.conf` : ou l'on définit le niveau de log que l'on souhaite et que l'on va surveiller.
-* voicemail. conf : ou sont défniis les réglages concernant les voicemails des utilisateurs.
+* `voicemail.conf` : ...
 
 **Ajout d'un utilisateur interne** 
 Exemple pour le poste fixe de la secrétaire : 
