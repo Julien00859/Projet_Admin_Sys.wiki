@@ -25,8 +25,9 @@ secret=***** ; le password qui apparait en clair
 ;extension => mot de passe(numérique), nom de l'employé
 0105=>****,secretaire
 ```
-Ensuite, on configure le fichier "users.conf" pour vérifier si le paramètre "hasvoicemail" est bien égal à "yes" dans le contexte "general".
-La dernière étape est d'aller dans le fichier "extension.conf" et y ajouter la fonction "VoiceMail(extension@contexte)" et "VoiceMailMain(extension@VoiceMail). Cette première fonction permet à asterisk de rediriger la personne qui appelle vers la boite vocale de l'extension appelée, si l'employé ne répond pas. La deuxième, permet aux employés d'avoir accès à leur boite vocale. 
+  Ensuite, on configure le fichier "users.conf" pour vérifier si le paramètre "hasvoicemail" est bien égal à "yes" dans le contexte "general".
+
+  La dernière étape est d'aller dans le fichier "extension.conf" et y ajouter la fonction "VoiceMail(extension@contexte)" et "VoiceMailMain(extension@VoiceMail). Cette première fonction permet à asterisk de rediriger la personne qui appelle vers la boite vocale de l'extension appelée, si l'employé ne répond pas. La deuxième, permet aux employés d'avoir accès à leur boite vocale. 
 ```
 ;tous les numéros commencant par 01 sont redirigés vers le compte correspondant dans l'entreprise
 exten=>_0XXX,1,Dial(SIP/${EXTEN},20)
