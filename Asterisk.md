@@ -1,24 +1,34 @@
-### Besoin software/hardware
+### Configuration
 
-Il est nécessaire de disposer d'un serveur VoIP pour l'entreprise ainsi qu'un plan détaillé de numérotation de l'entreprise. Des logiciels softphones doivent être installés sur le PC de la secrétaire et les smartphones des commerciaux. Il faut acheter et configurer 4 postes de téléphone IP fixes.
-
-**serveur VoIP**  
-Nous avons décidé d'utiliser `Asterisk*`, solution libre et largement documentée. Ce qui nous permet de ne pas devoir acheter des solutions propriétaires comme celle proposée par Cisco, Wildix et autres ... Et de ne pas utiliser de logiciels comme Skype ou Discord possédant leurs propres serveurs fournisseurs de service, afin de pouvoir offrir une solution personnalisée mais moins chère à l'entreprise.
-Nous avons utilisé une [image d'Asterisk](https://hub.docker.com/r/matiuso/debisterisk/) dont nous connaissions l'origine et que nous savions fiable comme base pour notre docker dédié à la VoIP.
-
-Trois fichiers ont servi à la configuration d'asterisk: 
+Plusieurs fichiers ont servi à la configuration d'asterisk: 
 * `sip.conf` : contient les réglages généraux de sip et notamment les adresses IP à considérer comme locales et l'adresse extérieur à utiliser pour le NAT.
 * `users.conf` : contient toutes les déclarations des identités SIP des employés de la société.
 * `extensions.conf` : qui décrit ce qui arrive quand on tel ou tel numéro est appelé, en interne comme en externe.
+* `rtp.conf` : qui permet d'assigner les ports qui vont être ouverts pour la communication rtp.
+* `logger.conf` : ou l'on définit le niveau de log que l'on souhaite et que l'on va surveiller.
+* voicemail. conf : ou sont défniis les réglages concernant les voicemails des utilisateurs.
 
-**Softphones**  
-Sur desktop nous utilisons X-Lite, particulièrement simple à utiliser et à configurer, gratuit et fonctionnant sur PC.
-Sur smartphone, nous utilisons CSipSimple. Gratuit lui aussi, léger, il a le gros avantages de pouvoir configurer plusieurs comptes sur un même appareil (avantage conséquent pour la phase de développement et peut-être moins en production).
+**Ajout d'un utilisateur interne** 
+Exemple pour le poste fixe des ouvriers : 
+* Dans `users.conf`, venir ajouter un contexte pour cet utilisateur tel que : 
+```
+; ici on utilise le template (posteFixe), pour les utilisateurs mobiles, utiliser le template (mobile)
+; la seule différence est que l'un a une adresse ip fixe et l'autre aps
+[0110](posteFixe) ; 0110 est le nom d'utilisateur, préfixe d'appel
+context=WT ; le contexte auquel il appartient
+fullname=poste Fixe Ouvriers 
+username=pfOuvriers ; le nom qui apparaitra a l'écran
+secret=***** ; le password qui apparait en clair
+```
+* pour configurer sa boite mail, ...
+
+**configuration du softphone**  
 
 *Configuration X-Lite*  
-[Configuration avec X-Lite](!https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/settings_x_lite.PNG)
+![Configuration avec X-Lite](https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/settings_x_lite.PNG)  
+
 *Configuration CSipSimple*  
-[Configuration avec CSipSimple](!https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/CSipSimpleConf.png)
+![Configuration avec CSipSimple](https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/CSipSimpleConf.png)
 
 **Plan d'appel**  
 
@@ -60,8 +70,7 @@ Le problème était dans `extension.conf` , la priorité de l'extension était m
 ### Reste à implémenter
 
 * La redirection d'appel à partir du poste de la secrétaire, vers le directeur notamment
-* implémenter les voicemails grâce à `voicemail.conf`
-* les appels de l'extérieur et vers l'extérieur
+* les appels de l'extérieur et vers l'extérieur.
 
 ### sources
 Livre en ligne Asterisk - http://asteriskdocs.org/en/3rd_Edition/asterisk-book-html-chunk/file_structure.html  
