@@ -28,7 +28,7 @@ secret=***** ; le password qui apparait en clair
 ![Configuration avec X-Lite](https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/settings_x_lite.PNG)  
 
 *Configuration CSipSimple*  
-![Configuration avec CSipSimple](https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/CSipSimpleConf.png)
+![Configuration avec CSipSimple](https://github.com/NicoleEtLui/Projet_Admin_Sys_Martin/blob/master/CSIPSImpleConf.png)
 
 **Plan d'appel**  
 
