@@ -23,7 +23,7 @@ Commandes:
 
 * Accéder à un vps depuis votre pc au moyen de votre identifiant et de votre clé d'accès.
 * Une fois connecter, aller sur le compte du propriétaire du vps.
-* Se déplacer sur le répertoire home de cet utilisateur, ensuite dans le dossier `Projet_Admin_Sys`, ensuite dans le dossier `pierre`
+* Se déplacer sur le répertoire home de cet utilisateur, ensuite dans le dossier `Projet_Admin_Sys_Pierre`
 * Un exécutable nommé `setup.sh` permet d'ajouter, de retirer et de modifier des utilisateurs
 
 Commandes: 
