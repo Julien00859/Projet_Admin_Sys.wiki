@@ -86,7 +86,7 @@ Le problème était dans `extension.conf` , la priorité de l'extension était m
 ### Reste à implémenter
 
 * La redirection d'appel à partir du poste de la secrétaire, vers le directeur notamment
-* les appels de l'extérieur et vers l'extérieur.
+* les appels vers l'extérieur.
 
 ### sources
 Livre en ligne Asterisk - http://asteriskdocs.org/en/3rd_Edition/asterisk-book-html-chunk/file_structure.html  
