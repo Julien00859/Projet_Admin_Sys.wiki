@@ -29,8 +29,8 @@ Commandes:
 Commandes: 
 
     pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
-    vps$ sudo -iu <vps-owner>
-    vps$ cd ~/Projet_Admin_Sys/<vps-owner>
+    vps$ sudo -iu <vps-pierre>
+    vps$ cd ~/Projet_Admin_Sys_Pierre/
     vps$ ./setup.sh
 
 ## Troubleshooting
