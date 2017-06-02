@@ -33,6 +33,12 @@ Commandes:
     vps$ cd ~/Projet_Admin_Sys_Pierre/
     vps$ ./setup.sh
 
+## Configuration du client mail
+
+Configuration de Thunderbird
+
+![thunderbird](https://cdn.discordapp.com/attachments/319872590128742400/320123420656271362/config_thunderbird.png)
+
 ## Troubleshooting
 
 * Ouvrir une _issue_ sur ce repo afin de détailler toute la démarche de résolution.
