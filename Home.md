@@ -28,8 +28,8 @@ Commandes:
 
 Commandes: 
 
-    pc$ ssh <user>@<vps-ip> -i <path/to/rsa/key>
-    vps$ sudo -iu <vps-pierre>
+    pc$ ssh <user>@<vps-pierre> -i <path/to/rsa/key>
+    vps$ sudo -iu pierre
     vps$ cd ~/Projet_Admin_Sys_Pierre/
     vps$ ./setup.sh
 
